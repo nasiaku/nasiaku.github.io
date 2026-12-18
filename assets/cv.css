@@ -1,0 +1,61 @@
+:root{--bg:#e8e2d6;--ink:#1c1b18;--gris:#6f6a60;--rouille:#8a3b1f;--card:#efeae0}
+.tete,.cv{padding-left:0!important;padding-right:0!important}
+.tete p,.cv p{margin:0 0 .5em}
+@media (prefers-reduced-motion:reduce){.carte,.face,.tete h1{transition:none!important}}
+
+.tete{display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(0,1fr);align-items:end;padding:2rem clamp(1rem,4vw,3rem) 1rem;max-width:1240px;margin:auto}
+.tete h1{font-size:clamp(2.6rem,9vw,6.5rem);line-height:.9;margin:0;letter-spacing:-.04em;font-weight:600}
+.tete .g h1{text-align:right}
+.tete .d h1{transform:scaleX(-1);transition:transform .6s}
+.tete .d:hover h1{transform:none}
+.tete small{display:block;color:var(--gris);font-size:.95rem;margin-top:.5rem}
+.tete .d small{text-align:left}
+.noms{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.25;margin:.7rem 0 0;text-align:right;font-weight:600}
+.noms i{font:italic 400 1em var(--mono);letter-spacing:-.01em}
+@media(max-width:760px){.noms{text-align:center}}
+.axe-t{align-self:stretch;justify-self:center;width:1px;background:var(--ink)}
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:0 1rem 1.5rem}
+.modes button{font:500 .9rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.6rem 1rem;min-height:44px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modes button:focus-visible{outline:2px solid var(--rouille);outline-offset:2px}
+@media(max-width:760px){.tete{grid-template-columns:1fr;text-align:center}.tete .g h1,.tete .d small{text-align:center}.axe-t,.tete .d{display:none}}
+
+.cv{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 4rem}
+.paire{display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(0,1fr);border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.carte{display:contents}
+.face{padding:1.4rem 0 1.6rem;transition:opacity .4s,color .3s;grid-row:1}
+.face.s{grid-column:1}.face.j{grid-column:3}.axe{grid-column:2;grid-row:1}
+.face.s{padding-right:1.2rem}
+.face.j{padding-left:1.2rem;font-family:var(--mono);font-size:.92rem;line-height:1.65}
+.face h2{font:600 1.05rem var(--sans);margin:0 0 .6rem}
+.face.s h2{text-align:right}
+.face.j h2{font-style:italic;font-weight:500}
+.face ul{list-style:none;padding:0;margin:0}
+.face li{margin-bottom:.6rem}
+.face li b{font-weight:600}
+.face li span{display:block;color:var(--gris);font-size:.88rem}
+.axe{position:relative;display:flex;justify-content:center}
+.axe::before{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
+.axe i{position:relative;margin-top:1.7rem;width:.9rem;height:.9rem;background:var(--bg);border:1px solid var(--ink);transform:rotate(45deg);transition:background .3s}
+.paire:hover .axe i,.paire:focus-within .axe i{background:var(--rouille);border-color:var(--rouille)}
+.paire:hover .face h2,.paire:focus-within .face h2{color:var(--rouille)}
+.fantome{opacity:.18;transform:scaleX(-1);font-family:var(--sans);font-size:1rem;user-select:none}
+.tourner{display:none}
+body.m-s .face.j,body.m-j .face.s{opacity:.12}
+body.m-s .axe i{margin-left:0}
+.commun{grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 0;position:relative}
+.commun blockquote{margin:0 auto 1.4rem;max-width:34rem;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.25}
+.commun cite{display:block;font:italic .85rem var(--mono);color:var(--gris);margin-top:.4rem}
+.commun p{font-size:.8rem;color:var(--gris);margin:0}
+@media(max-width:760px){
+  .paire{display:grid;grid-template-columns:1fr;border:0;margin-bottom:1rem;perspective:1200px}
+  .axe{display:none}
+  .carte{display:grid;transition:transform .7s;transform-style:preserve-3d}
+  .face{grid-area:1/1!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--ink);padding:1.2rem 1.2rem 3.4rem!important;opacity:1!important}
+  .face.s h2{text-align:left}
+  .face.j{transform:rotateY(180deg)}
+  .paire.vu .carte{transform:rotateY(180deg)}
+  .tourner{display:block;position:absolute;right:.6rem;bottom:.6rem;min-height:44px;min-width:44px;font:500 .85rem var(--sans);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:.4rem .8rem;cursor:pointer;z-index:2}
+  .paire{position:relative}
+  .fantome{transform:none;opacity:.35}
+}
