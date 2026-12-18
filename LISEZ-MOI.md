@@ -36,3 +36,22 @@ Dans le texte d'un projet, colle le code d'intégration (« Embed ») fourni par
 ## Mettre en ligne
 
 Chaque modification enregistrée sur GitHub (« Commit changes ») met le site à jour en une à deux minutes.
+
+## Images dans le texte
+
+Une image seule, avec sa légende :
+
+```html
+<figure><img src="/images/mon-projet/photo.jpg" alt="description"><figcaption>Légende</figcaption></figure>
+```
+
+Deux images côte à côte (avant / après) :
+
+```html
+<div class="paire">
+<figure><img src="/images/mon-projet/avant.jpg" alt=""><figcaption>Avant</figcaption></figure>
+<figure><img src="/images/mon-projet/apres.jpg" alt=""><figcaption>Après</figcaption></figure>
+</div>
+```
+
+Laisse une ligne vide avant et après chaque bloc.

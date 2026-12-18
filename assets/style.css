@@ -62,7 +62,17 @@ h2 { font-family: var(--mono); font-size: .9rem; text-transform: uppercase; lett
 .fiche dt { color: var(--gris); text-transform: uppercase; }
 .fiche dd { margin: 0; }
 .couverture { margin: 0 0 2.5rem; }
-.texte { max-width: 42rem; }
+.texte { max-width: 70rem; }
+.texte > p, .texte > ul, .texte > ol, .texte > h2, .texte > h3, .texte > blockquote { max-width: 42rem; }
+.texte h3 { font-size: 1.3rem; margin: 2.5rem 0 .5rem; }
+.texte blockquote { margin: 2rem 0; padding-left: 1.2rem; border-left: 3px solid var(--rouille); font-style: italic; }
+.texte figure { margin: 2.5rem 0; }
+.texte figure img { max-height: 85vh; width: auto; }
+.paire { display: grid; gap: 1.2rem; grid-template-columns: 1fr; margin: 2.5rem 0; }
+@media (min-width: 760px) { .paire { grid-template-columns: 1fr 1fr; align-items: start; } }
+.paire figure { margin: 0; }
+.paire figure img { width: 100%; max-height: none; }
+.chiffres { font-family: var(--mono); font-size: .9rem; }
 .texte iframe, .texte video, .texte audio { width: 100%; margin: 1.5rem 0; border: 0; }
 .texte iframe { aspect-ratio: 16 / 9; height: auto; }
 .galerie { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top: 3rem; }
