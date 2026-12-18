@@ -1,0 +1,26 @@
+title: Arlequine Nasiaku
+description: Architecture, design, artisanat — architecture, design, craft
+url: "https://nasiaku.github.io"
+baseurl: ""
+
+markdown: kramdown
+
+collections:
+  projets:          # textes en français
+    output: true
+    permalink: /projets/:name/
+  projects:         # texts in English
+    output: true
+    permalink: /en/projects/:name/
+
+defaults:
+  - scope: { type: projets }
+    values: { layout: projet, lang: fr }
+  - scope: { type: projects }
+    values: { layout: projet, lang: en }
+  - scope: { type: pages }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - LISEZ-MOI.md

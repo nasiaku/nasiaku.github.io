@@ -1,0 +1,17 @@
+# Menu du site / site menu
+fr:
+  - { titre: "Architecture", url: "/architecture/", ref: architecture }
+  - { titre: "Études", url: "/etudes/", ref: etudes }
+  - { titre: "Escaliers", url: "/escaliers/", ref: escaliers }
+  - { titre: "Photographie", url: "/photographie/", ref: photographie }
+  - { titre: "Vidéos & sons", url: "/videos-et-sons/", ref: videos-et-sons }
+  - { titre: "Textes", url: "/textes/", ref: textes }
+  - { titre: "À propos", url: "/a-propos/", ref: a-propos }
+en:
+  - { titre: "Architecture", url: "/en/architecture/", ref: architecture }
+  - { titre: "Studies", url: "/en/studies/", ref: etudes }
+  - { titre: "Stairs", url: "/en/stairs/", ref: escaliers }
+  - { titre: "Photography", url: "/en/photography/", ref: photographie }
+  - { titre: "Video & sound", url: "/en/video-and-sound/", ref: videos-et-sons }
+  - { titre: "Texts", url: "/en/texts/", ref: textes }
+  - { titre: "About", url: "/en/about/", ref: a-propos }

@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% if page.lang == "en" %}{% assign coll = site.projects %}{% else %}{% assign coll = site.projets %}{% endif %}
+{% assign items = coll | where_exp: "p", "p.rubriques contains page.ref" | sort: "annee" | reverse %}
+<section class="rubrique">
+  <h1>{{ page.title }}</h1>
+  <div class="intro">{{ content }}</div>
+
+  {% if items.size > 0 %}
+  <ul class="grille">
+    {% for p in items %}
+    <li>
+      <a href="{{ p.url | relative_url }}">
+        {% if p.couverture %}<img src="{{ p.couverture | relative_url }}" alt="" loading="lazy">{% else %}<div class="vide"></div>{% endif %}
+        <span class="titre">{{ p.title }}</span>
+        {% if p.annee %}<span class="annee">{{ p.annee }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="bientot">{% if page.lang == "en" %}Coming soon.{% else %}Bientôt.{% endif %}</p>
+  {% endif %}
+</section>

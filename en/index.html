@@ -1,0 +1,21 @@
+---
+title: Home
+lang: en
+ref: accueil
+---
+<section class="accueil">
+  <h1>Arlequine Nasiaku</h1>
+  <p class="accroche">Architecture · design · craft</p>
+  <ul class="grille">
+    {% assign items = site.projects | sort: "annee" | reverse %}
+    {% for p in items %}
+    <li>
+      <a href="{{ p.url | relative_url }}">
+        {% if p.couverture %}<img src="{{ p.couverture | relative_url }}" alt="" loading="lazy">{% else %}<div class="vide"></div>{% endif %}
+        <span class="titre">{{ p.title }}</span>
+        {% if p.annee %}<span class="annee">{{ p.annee }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

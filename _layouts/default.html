@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% assign lang = page.lang | default: "fr" %}
+{% if lang == "fr" %}{% assign other = "en" %}{% else %}{% assign other = "fr" %}{% endif %}
+{% comment %} Trouver la même page dans l'autre langue {% endcomment %}
+{% if page.collection == "projets" %}
+  {% assign alt = site.projects | where: "slug", page.slug | first %}
+{% elsif page.collection == "projects" %}
+  {% assign alt = site.projets | where: "slug", page.slug | first %}
+{% else %}
+  {% assign alt = site.pages | where: "ref", page.ref | where: "lang", other | first %}
+{% endif %}
+{% if alt %}{% assign alt_url = alt.url %}{% elsif other == "en" %}{% assign alt_url = "/en/" %}{% else %}{% assign alt_url = "/" %}{% endif %}
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.resume | default: site.description | strip_html | truncate: 160 }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="entete">
+    <a class="nom" href="{% if lang == 'fr' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">Arlequine&nbsp;Nasiaku</a>
+    <nav class="menu">
+      {% for item in site.data.nav[lang] %}
+        <a href="{{ item.url | relative_url }}"{% if page.ref == item.ref or page.rubriques contains item.ref %} class="actif"{% endif %}>{{ item.titre }}</a>
+      {% endfor %}
+    </nav>
+    <a class="langue" href="{{ alt_url | relative_url }}" lang="{{ other }}">{% if other == "en" %}EN{% else %}FR{% endif %}</a>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="pied">
+    <span>© {{ site.time | date: "%Y" }} Arlequine Nasiaku</span>
+    <span>{% if lang == "fr" %}architecture · design · artisanat{% else %}architecture · design · craft{% endif %}</span>
+  </footer>
+</body>
+</html>
