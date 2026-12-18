@@ -14,7 +14,7 @@
 ## Ajouter un projet
 
 1. Crée un dossier `images/mon-projet/` et dépose-y les photos.
-2. Dans `_projets/`, crée `mon-projet.md` en copiant `ecologe-legache.md`, puis modifie :
+2. Dans `_projets/`, crée `mon-projet.md` en copiant `les-gachets.md`, puis modifie :
    - `title` : le titre ;
    - `annee`, `lieu`, `role` ;
    - `rubriques` : une ou plusieurs de `architecture`, `etudes`, `escaliers`, `photographie`, `videos-et-sons`, `textes`. Exemple : `[etudes, escaliers]` ;
