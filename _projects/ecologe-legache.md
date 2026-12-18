@@ -1,5 +1,5 @@
 ---
-title: "Écologe Légaché"
+title: "Les Gachets Ecolodge"
 annee: 2025
 lieu: "To complete"
 role: "Architect, designer, craftswoman"
